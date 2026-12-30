@@ -303,34 +303,34 @@ export default function FailureLab() {
   }
 
   return (
-    <div className="min-h-screen bg-[#070b14] text-slate-100">
+    <div className="min-h-screen bg-slate-50 text-slate-800">
       {/* Top Bar */}
-      <header className="border-b border-slate-800/90 bg-[#0a0f1c]/90 px-6 py-4 backdrop-blur">
+      <header className="border-b border-slate-200 bg-white px-6 py-4">
         <div className="flex flex-col gap-3 lg:flex-row lg:items-center lg:justify-between">
           <div>
-            <div className="flex items-center gap-2">
-              <span className="inline-flex items-center gap-1.5 rounded-full border border-blue-500/40 bg-blue-500/10 px-2.5 py-0.5 text-[10px] font-semibold uppercase tracking-[0.16em] text-blue-400">
-                <span className="h-1.5 w-1.5 rounded-full bg-blue-400 animate-pulse" />
+            <div className="flex flex-wrap items-center gap-2">
+              <span className="inline-flex items-center gap-1.5 rounded-full border border-purple-200 bg-purple-50 px-2.5 py-0.5 text-[10px] font-semibold uppercase tracking-[0.16em] text-purple-700">
+                <span className="h-1.5 w-1.5 rounded-full bg-purple-600 animate-pulse" />
                 Automated Telecom & API SRE Agent
               </span>
               <span className={`inline-flex items-center gap-1.5 rounded-full border px-2.5 py-0.5 text-[10px] font-semibold uppercase tracking-[0.14em] ${
                 sseConnected
-                  ? 'border-emerald-500/40 bg-emerald-500/10 text-emerald-300'
-                  : 'border-slate-700 bg-slate-900 text-slate-400'
+                  ? 'border-emerald-200 bg-emerald-50 text-emerald-700'
+                  : 'border-slate-200 bg-slate-100 text-slate-600'
               }`}>
-                <span className={`h-1.5 w-1.5 rounded-full ${sseConnected ? 'bg-emerald-400 animate-pulse' : 'bg-slate-500'}`} />
+                <span className={`h-1.5 w-1.5 rounded-full ${sseConnected ? 'bg-emerald-500 animate-pulse' : 'bg-slate-400'}`} />
                 {sseConnected ? 'SSE Live' : 'SSE Connecting'}
               </span>
               {runtimeState && (
-                <span className="rounded-full border border-slate-700 bg-slate-900 px-2.5 py-0.5 text-[11px] text-slate-300">
-                  Active Route: <strong className="text-emerald-400">{runtimeState.active_carrier}</strong> · CB: <strong className={runtimeState.circuit_breaker.state === 'OPEN' ? 'text-amber-400' : 'text-emerald-400'}>{runtimeState.circuit_breaker.state}</strong>
+                <span className="rounded-full border border-slate-200 bg-slate-50 px-2.5 py-0.5 text-[11px] text-slate-600">
+                  Active Route: <strong className="text-emerald-600">{runtimeState.active_carrier}</strong> · CB: <strong className={runtimeState.circuit_breaker.state === 'OPEN' ? 'text-amber-600' : 'text-emerald-600'}>{runtimeState.circuit_breaker.state}</strong>
                 </span>
               )}
             </div>
-            <h1 className="mt-1.5 text-xl font-bold tracking-tight text-white">
+            <h1 className="mt-1.5 text-xl font-bold tracking-tight text-slate-800">
               Bandwidth & Telecom API Failure Resolution Console
             </h1>
-            <p className="mt-0.5 text-xs text-slate-400">
+            <p className="mt-0.5 text-xs text-slate-500">
               Ingest production API error logs, classify root causes across 3 error domains, trigger automated remediation tools, and emit strict SRE status JSON.
             </p>
           </div>
@@ -340,8 +340,8 @@ export default function FailureLab() {
               onClick={() => void toggleAutoStream()}
               className={`inline-flex items-center gap-1.5 rounded-lg px-3.5 py-2 text-xs font-semibold transition ${
                 autoStreamRunning
-                  ? 'bg-emerald-600 text-white shadow-[0_0_20px_rgba(16,185,129,0.35)] hover:bg-emerald-500'
-                  : 'border border-emerald-500/40 bg-emerald-500/10 text-emerald-300 hover:bg-emerald-500/20'
+                  ? 'bg-emerald-600 text-white shadow-sm hover:bg-emerald-700'
+                  : 'border border-emerald-200 bg-emerald-50 text-emerald-700 hover:bg-emerald-100'
               }`}
             >
               <Activity className="h-3.5 w-3.5" />
@@ -351,7 +351,7 @@ export default function FailureLab() {
               type="button"
               onClick={() => void runAllScenarios()}
               disabled={runningAll || loading || scenarios.length === 0}
-              className="inline-flex items-center gap-1.5 rounded-lg bg-blue-600 px-3.5 py-2 text-xs font-semibold text-white shadow-[0_0_20px_rgba(37,99,235,0.35)] transition hover:bg-blue-500 disabled:opacity-50"
+              className="inline-flex items-center gap-1.5 rounded-lg bg-gradient-to-r from-purple-600 to-purple-700 px-3.5 py-2 text-xs font-semibold text-white shadow-sm transition hover:from-purple-700 hover:to-purple-800 disabled:opacity-50"
             >
               <Zap className="h-3.5 w-3.5" />
               {runningAll ? 'Running All 9...' : 'Verify All 9 Use Cases'}
@@ -359,7 +359,7 @@ export default function FailureLab() {
             <button
               type="button"
               onClick={() => void handleResetRuntime()}
-              className="inline-flex items-center gap-1.5 rounded-lg border border-slate-700 bg-slate-900 px-3 py-2 text-xs font-medium text-slate-300 hover:border-slate-600 hover:bg-slate-800"
+              className="inline-flex items-center gap-1.5 rounded-lg border border-slate-300 bg-white px-3 py-2 text-xs font-medium text-slate-700 hover:bg-slate-50"
             >
               <RotateCcw className="h-3.5 w-3.5" />
               Reset Runtime
@@ -369,15 +369,15 @@ export default function FailureLab() {
       </header>
 
       {error && (
-        <div role="alert" className="mx-6 mt-4 rounded-xl border border-rose-500/40 bg-rose-950/50 px-4 py-3 text-xs text-rose-200">
+        <div role="alert" className="mx-6 mt-4 rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-xs text-red-700">
           {error}
         </div>
       )}
 
       {liveFeed.length > 0 && (
-        <div className="mx-6 mt-4 rounded-xl border border-emerald-500/30 bg-[#0b1322] px-4 py-2.5">
+        <div className="mx-6 mt-4 rounded-xl border border-emerald-200 bg-emerald-50/70 px-4 py-2.5">
           <div className="flex items-center justify-between text-[11px]">
-            <span className="font-semibold uppercase tracking-wider text-emerald-400">
+            <span className="font-semibold uppercase tracking-wider text-emerald-700">
               Real-Time SSE Stream
             </span>
             <span className="text-slate-500">Latest {liveFeed.length} live event(s)</span>
@@ -386,11 +386,11 @@ export default function FailureLab() {
             {liveFeed.map(item => (
               <span
                 key={item.id}
-                className="inline-flex items-center gap-1.5 rounded-lg border border-slate-800 bg-slate-900/90 px-2.5 py-1 text-[11px] text-slate-200"
+                className="inline-flex items-center gap-1.5 rounded-lg border border-slate-200 bg-white px-2.5 py-1 text-[11px] text-slate-700 shadow-xs"
               >
-                <span className="font-semibold text-blue-300">{item.category}</span>
-                <span className="text-slate-500">→</span>
-                <span className="font-mono text-emerald-300">{item.tool}</span>
+                <span className="font-semibold text-purple-700">{item.category}</span>
+                <span className="text-slate-400">→</span>
+                <span className="font-mono text-emerald-700">{item.tool}</span>
                 <span className="text-slate-500">({item.detail} · {item.at})</span>
               </span>
             ))}
@@ -398,12 +398,12 @@ export default function FailureLab() {
         </div>
       )}
 
-      {/* Main Split Console: Photo-inspired Left Use-Case Rail + Right Workspace */}
+      {/* Main Split Console: Left Use-Case Rail + Right Workspace */}
       <div className="grid gap-6 p-6 lg:grid-cols-[290px_minmax(0,1fr)]">
-        {/* LEFT RAIL — Modeled after the uploaded screenshot */}
-        <aside className="rounded-2xl border border-slate-800/90 bg-[#0b101d] p-4 shadow-xl self-start">
+        {/* LEFT RAIL */}
+        <aside className="rounded-2xl border border-slate-200 bg-white p-4 shadow-sm self-start">
           <div className="mb-4 flex items-center justify-between px-1">
-            <span className="text-[11px] font-semibold uppercase tracking-[0.18em] text-slate-400">
+            <span className="text-[11px] font-semibold uppercase tracking-[0.18em] text-slate-500">
               9 CORE USE CASES
             </span>
             <span className="text-[10px] font-medium text-slate-500">
@@ -414,7 +414,7 @@ export default function FailureLab() {
           {loading ? (
             <div className="space-y-2">
               {Array.from({ length: 9 }).map((_, idx) => (
-                <div key={idx} className="h-11 animate-pulse rounded-xl bg-slate-800/50" />
+                <div key={idx} className="h-11 animate-pulse rounded-xl bg-slate-100" />
               ))}
             </div>
           ) : (
@@ -423,7 +423,7 @@ export default function FailureLab() {
                 const items = scenarios.filter(s => s.category_key === group.key);
                 return (
                   <div key={group.key}>
-                    <p className="mb-1.5 px-2 text-[10px] font-semibold uppercase tracking-[0.14em] text-slate-500">
+                    <p className="mb-1.5 px-2 text-[10px] font-semibold uppercase tracking-[0.14em] text-slate-400">
                       {group.label}
                     </p>
                     <div className="space-y-1.5">
@@ -438,24 +438,24 @@ export default function FailureLab() {
                             onClick={() => setSelectedId(item.id)}
                             className={`flex w-full items-center justify-between gap-2 rounded-xl border px-3 py-2.5 text-left transition-all ${
                               isSelected
-                                ? 'border-blue-500/80 bg-blue-950/45 text-white shadow-[0_0_24px_rgba(37,99,235,0.22)]'
-                                : 'border-transparent bg-transparent text-slate-300 hover:border-slate-800 hover:bg-slate-900/60'
+                                ? 'border-purple-300 bg-purple-50 text-purple-900 shadow-sm'
+                                : 'border-transparent bg-transparent text-slate-700 hover:border-slate-200 hover:bg-slate-50'
                             }`}
                           >
                             <span className="truncate text-[13px] font-medium">
-                              <span className={isSelected ? 'text-blue-300 font-semibold' : 'text-slate-400'}>
+                              <span className={isSelected ? 'text-purple-700 font-semibold' : 'text-slate-400'}>
                                 {item.code}
                               </span>
-                              <span className="mx-1.5 text-slate-600">·</span>
+                              <span className="mx-1.5 text-slate-300">·</span>
                               {item.short_label}
                             </span>
                             <span
                               className={`flex-shrink-0 rounded-full px-2.5 py-0.5 text-[11px] font-semibold ${
                                 isSelected
-                                  ? 'bg-blue-600 text-white shadow-[0_0_12px_rgba(37,99,235,0.6)]'
+                                  ? 'bg-purple-600 text-white shadow-sm'
                                   : hasRun
-                                    ? 'bg-emerald-500/15 text-emerald-300 border border-emerald-500/30'
-                                    : 'bg-[#131a2b] text-slate-400 border border-slate-800'
+                                    ? 'bg-emerald-50 text-emerald-700 border border-emerald-200'
+                                    : 'bg-slate-100 text-slate-500 border border-slate-200'
                               }`}
                             >
                               {pillLabel}
@@ -476,22 +476,22 @@ export default function FailureLab() {
           {selectedScenario && (
             <>
               {/* Use Case Specification & Trigger Card */}
-              <section className="rounded-2xl border border-slate-800/90 bg-[#0d1322] p-5 shadow-xl">
-                <div className="flex flex-col gap-4 border-b border-slate-800/80 pb-4 xl:flex-row xl:items-start xl:justify-between">
+              <section className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
+                <div className="flex flex-col gap-4 border-b border-slate-100 pb-4 xl:flex-row xl:items-start xl:justify-between">
                   <div className="space-y-2">
                     <div className="flex flex-wrap items-center gap-2">
-                      <span className="rounded-md border border-blue-500/30 bg-blue-500/10 px-2 py-0.5 font-mono text-[11px] font-semibold text-blue-300">
+                      <span className="rounded-md border border-purple-200 bg-purple-50 px-2 py-0.5 font-mono text-[11px] font-semibold text-purple-700">
                         USE CASE {selectedScenario.code}
                       </span>
-                      <span className="rounded-md border border-slate-700 bg-slate-900 px-2 py-0.5 text-[11px] font-medium text-slate-300">
+                      <span className="rounded-md border border-slate-200 bg-slate-100 px-2 py-0.5 text-[11px] font-medium text-slate-700">
                         {selectedScenario.category}
                       </span>
-                      <span className="rounded-md border border-amber-500/30 bg-amber-500/10 px-2 py-0.5 font-mono text-[11px] font-semibold text-amber-300">
+                      <span className="rounded-md border border-amber-200 bg-amber-50 px-2 py-0.5 font-mono text-[11px] font-semibold text-amber-700">
                         {selectedScenario.error_code}
                       </span>
                     </div>
-                    <h2 className="text-lg font-bold text-white">{selectedScenario.name}</h2>
-                    <p className="max-w-3xl text-xs leading-relaxed text-slate-300">
+                    <h2 className="text-lg font-bold text-slate-800">{selectedScenario.name}</h2>
+                    <p className="max-w-3xl text-xs leading-relaxed text-slate-600">
                       {selectedScenario.description}
                     </p>
                   </div>
@@ -501,7 +501,7 @@ export default function FailureLab() {
                       type="button"
                       onClick={() => void triggerScenario(selectedScenario.id)}
                       disabled={runningId !== null}
-                      className="inline-flex items-center gap-2 rounded-xl bg-blue-600 px-4 py-2.5 text-xs font-bold tracking-wide text-white shadow-[0_0_24px_rgba(37,99,235,0.4)] transition hover:bg-blue-500 disabled:opacity-50"
+                      className="inline-flex items-center gap-2 rounded-xl bg-purple-600 px-4 py-2.5 text-xs font-bold tracking-wide text-white shadow-sm transition hover:bg-purple-700 disabled:opacity-50"
                     >
                       <Play className="h-3.5 w-3.5 fill-current" />
                       {runningId === selectedScenario.id ? 'Executing SRE Tool...' : 'Trigger Error & Auto-Resolve'}
@@ -511,44 +511,44 @@ export default function FailureLab() {
 
                 {/* Resolution Blueprint + Contextual Simulator Controls */}
                 <div className="mt-4 grid gap-4 md:grid-cols-2">
-                  <div className="rounded-xl border border-slate-800 bg-[#090e1a] p-3.5 space-y-2">
-                    <p className="text-[10px] font-semibold uppercase tracking-[0.14em] text-blue-400">
+                  <div className="rounded-xl border border-slate-200 bg-slate-50 p-3.5 space-y-2">
+                    <p className="text-[10px] font-semibold uppercase tracking-[0.14em] text-purple-700">
                       Automated Resolution Architecture
                     </p>
-                    <p className="text-sm font-semibold text-white">{selectedScenario.resolution_name}</p>
-                    <p className="text-xs text-slate-400">{selectedScenario.expected_diagnosis}</p>
+                    <p className="text-sm font-semibold text-slate-800">{selectedScenario.resolution_name}</p>
+                    <p className="text-xs text-slate-600">{selectedScenario.expected_diagnosis}</p>
                     <div className="flex flex-wrap items-center gap-2 pt-1 text-[11px]">
-                      <span className="rounded bg-slate-800 px-2 py-0.5 font-mono text-emerald-300">
+                      <span className="rounded border border-emerald-200 bg-emerald-50 px-2 py-0.5 font-mono text-emerald-700">
                         {selectedScenario.sre_tool}
                       </span>
-                      <span className="rounded bg-slate-800 px-2 py-0.5 text-slate-300">
+                      <span className="rounded border border-slate-200 bg-white px-2 py-0.5 text-slate-700">
                         Policy: {selectedScenario.recovery_policy}
                       </span>
                     </div>
                   </div>
 
-                  <div className="rounded-xl border border-slate-800 bg-[#090e1a] p-3.5 space-y-2.5">
-                    <p className="text-[10px] font-semibold uppercase tracking-[0.14em] text-slate-400">
+                  <div className="rounded-xl border border-slate-200 bg-slate-50 p-3.5 space-y-2.5">
+                    <p className="text-[10px] font-semibold uppercase tracking-[0.14em] text-slate-500">
                       Live Failure Parameters
                     </p>
                     <div className="grid grid-cols-2 gap-2 text-xs">
                       {selectedScenario.id === 'carrier-rejection' && (
                         <label className="col-span-2 block">
-                          <span className="text-[11px] text-slate-400">Destination Number (masked)</span>
+                          <span className="text-[11px] text-slate-600">Destination Number (masked)</span>
                           <input
                             value={maskedDest}
                             onChange={e => setMaskedDest(e.target.value)}
-                            className="mt-1 w-full rounded-lg border border-slate-700 bg-slate-900 px-2.5 py-1.5 text-xs text-white"
+                            className="mt-1 w-full rounded-lg border border-slate-300 bg-white px-2.5 py-1.5 text-xs text-slate-800 focus:border-purple-500 focus:outline-none focus:ring-2 focus:ring-purple-500"
                           />
                         </label>
                       )}
                       {selectedScenario.id === 'number-provisioning-conflict' && (
                         <label className="col-span-2 block">
-                          <span className="text-[11px] text-slate-400">Target Area Code / NPA-NXX</span>
+                          <span className="text-[11px] text-slate-600">Target Area Code / NPA-NXX</span>
                           <select
                             value={npaNxx}
                             onChange={e => setNpaNxx(e.target.value)}
-                            className="mt-1 w-full rounded-lg border border-slate-700 bg-slate-900 px-2.5 py-1.5 text-xs text-white"
+                            className="mt-1 w-full rounded-lg border border-slate-300 bg-white px-2.5 py-1.5 text-xs text-slate-800 focus:border-purple-500 focus:outline-none focus:ring-2 focus:ring-purple-500"
                           >
                             <option value="415-555">415-555 (San Francisco)</option>
                             <option value="212-555">212-555 (New York)</option>
@@ -558,21 +558,21 @@ export default function FailureLab() {
                       )}
                       {selectedScenario.id === 'throughput-throttling' && (
                         <label className="col-span-2 block">
-                          <span className="text-[11px] text-slate-400">Retry-After Header (seconds) + 250ms Jitter</span>
+                          <span className="text-[11px] text-slate-600">Retry-After Header (seconds) + 250ms Jitter</span>
                           <input
                             type="number"
                             min={0}
                             max={60}
                             value={retryAfterSeconds}
                             onChange={e => setRetryAfterSeconds(Number(e.target.value))}
-                            className="mt-1 w-full rounded-lg border border-slate-700 bg-slate-900 px-2.5 py-1.5 text-xs text-white"
+                            className="mt-1 w-full rounded-lg border border-slate-300 bg-white px-2.5 py-1.5 text-xs text-slate-800 focus:border-purple-500 focus:outline-none focus:ring-2 focus:ring-purple-500"
                           />
                         </label>
                       )}
                       {(selectedScenario.id === 'carrier-downstream-failover' || selectedScenario.id === 'threadpool-starvation') && (
                         <>
                           <label className="block">
-                            <span className="text-[11px] text-slate-400">60s Failure Rate</span>
+                            <span className="text-[11px] text-slate-600">60s Failure Rate</span>
                             <input
                               type="number"
                               step="0.01"
@@ -580,11 +580,11 @@ export default function FailureLab() {
                               max={1}
                               value={failureRate60s}
                               onChange={e => setFailureRate60s(Number(e.target.value))}
-                              className="mt-1 w-full rounded-lg border border-slate-700 bg-slate-900 px-2.5 py-1.5 text-xs text-white"
+                              className="mt-1 w-full rounded-lg border border-slate-300 bg-white px-2.5 py-1.5 text-xs text-slate-800 focus:border-purple-500 focus:outline-none focus:ring-2 focus:ring-purple-500"
                             />
                           </label>
                           <label className="block">
-                            <span className="text-[11px] text-slate-400">10s CB Error Rate</span>
+                            <span className="text-[11px] text-slate-600">10s CB Error Rate</span>
                             <input
                               type="number"
                               step="0.05"
@@ -592,24 +592,24 @@ export default function FailureLab() {
                               max={1}
                               value={errorRate10s}
                               onChange={e => setErrorRate10s(Number(e.target.value))}
-                              className="mt-1 w-full rounded-lg border border-slate-700 bg-slate-900 px-2.5 py-1.5 text-xs text-white"
+                              className="mt-1 w-full rounded-lg border border-slate-300 bg-white px-2.5 py-1.5 text-xs text-slate-800 focus:border-purple-500 focus:outline-none focus:ring-2 focus:ring-purple-500"
                             />
                           </label>
                         </>
                       )}
                       {selectedScenario.id === 'schema-header-mismatch' && (
                         <label className="col-span-2 block">
-                          <span className="text-[11px] text-slate-400">Unnormalized Phone Input</span>
+                          <span className="text-[11px] text-slate-600">Unnormalized Phone Input</span>
                           <input
                             value={rawPhone}
                             onChange={e => setRawPhone(e.target.value)}
-                            className="mt-1 w-full rounded-lg border border-slate-700 bg-slate-900 px-2.5 py-1.5 text-xs text-white"
+                            className="mt-1 w-full rounded-lg border border-slate-300 bg-white px-2.5 py-1.5 text-xs text-slate-800 focus:border-purple-500 focus:outline-none focus:ring-2 focus:ring-purple-500"
                           />
                         </label>
                       )}
                       {!['carrier-rejection', 'number-provisioning-conflict', 'throughput-throttling', 'carrier-downstream-failover', 'threadpool-starvation', 'schema-header-mismatch'].includes(selectedScenario.id) && (
-                        <div className="col-span-2 text-xs text-slate-400">
-                          <p>Service: <span className="font-mono text-slate-200">{selectedScenario.service}</span></p>
+                        <div className="col-span-2 text-xs text-slate-600">
+                          <p>Service: <span className="font-mono text-slate-800">{selectedScenario.service}</span></p>
                           <p className="mt-1">Verification: {selectedScenario.verification_condition}</p>
                         </div>
                       )}
@@ -619,14 +619,14 @@ export default function FailureLab() {
               </section>
 
               {/* Sub-navigation Tabs */}
-              <div className="flex flex-wrap items-center gap-2 border-b border-slate-800 pb-2">
+              <div className="flex flex-wrap items-center gap-2 border-b border-slate-200 pb-2">
                 <button
                   type="button"
                   onClick={() => setActiveTab('trace')}
                   className={`rounded-lg px-3 py-1.5 text-xs font-semibold transition ${
                     activeTab === 'trace'
-                      ? 'bg-blue-600 text-white'
-                      : 'bg-slate-900 text-slate-400 hover:text-slate-200'
+                      ? 'bg-purple-600 text-white shadow-sm'
+                      : 'border border-slate-200 bg-white text-slate-600 hover:bg-slate-50 hover:text-slate-800'
                   }`}
                 >
                   SRE JSON Output & Execution Trace
@@ -636,8 +636,8 @@ export default function FailureLab() {
                   onClick={() => setActiveTab('runtime')}
                   className={`rounded-lg px-3 py-1.5 text-xs font-semibold transition ${
                     activeTab === 'runtime'
-                      ? 'bg-blue-600 text-white'
-                      : 'bg-slate-900 text-slate-400 hover:text-slate-200'
+                      ? 'bg-purple-600 text-white shadow-sm'
+                      : 'border border-slate-200 bg-white text-slate-600 hover:bg-slate-50 hover:text-slate-800'
                   }`}
                 >
                   Live Infrastructure & Pre-Flight Tester
@@ -647,8 +647,8 @@ export default function FailureLab() {
                   onClick={() => setActiveTab('ingest')}
                   className={`rounded-lg px-3 py-1.5 text-xs font-semibold transition ${
                     activeTab === 'ingest'
-                      ? 'bg-blue-600 text-white'
-                      : 'bg-slate-900 text-slate-400 hover:text-slate-200'
+                      ? 'bg-purple-600 text-white shadow-sm'
+                      : 'border border-slate-200 bg-white text-slate-600 hover:bg-slate-50 hover:text-slate-800'
                   }`}
                 >
                   Custom API Error Log Ingest
@@ -658,72 +658,72 @@ export default function FailureLab() {
               {activeTab === 'trace' && (
                 <>
                   {!currentRun && !currentLiveSre ? (
-                    <div className="rounded-2xl border border-dashed border-slate-800 bg-[#0b101d] p-10 text-center">
-                      <ShieldAlert className="mx-auto h-8 w-8 text-blue-400/80" />
-                      <p className="mt-3 text-sm font-medium text-slate-200">
-                        Ready to simulate <span className="text-blue-400">{selectedScenario.name}</span>
+                    <div className="rounded-2xl border border-dashed border-slate-300 bg-white p-10 text-center shadow-sm">
+                      <ShieldAlert className="mx-auto h-8 w-8 text-purple-500" />
+                      <p className="mt-3 text-sm font-medium text-slate-800">
+                        Ready to simulate <span className="text-purple-600">{selectedScenario.name}</span>
                       </p>
-                      <p className="mt-1 text-xs text-slate-400">
+                      <p className="mt-1 text-xs text-slate-500">
                         Click <strong>Trigger Error & Auto-Resolve</strong> above to run diagnosis, policy evaluation, automated SRE remediation, and strict JSON output.
                       </p>
                     </div>
                   ) : !currentRun && currentLiveSre ? (
                     <div className="space-y-5">
-                      <section className="rounded-2xl border border-blue-500/40 bg-[#0a1120] p-5 shadow-[0_0_30px_rgba(37,99,235,0.1)]">
+                      <section className="rounded-2xl border border-purple-200 bg-white p-5 shadow-sm">
                         <div className="flex flex-wrap items-center justify-between gap-2">
                           <div className="flex items-center gap-2">
-                            <Terminal className="h-4 w-4 text-blue-400" />
-                            <h3 className="text-sm font-bold text-white">Strict SRE Agent JSON Output (Live SSE)</h3>
-                            <span className="rounded-full bg-emerald-500/15 px-2.5 py-0.5 text-[10px] font-semibold text-emerald-300 border border-emerald-500/30">
+                            <Terminal className="h-4 w-4 text-purple-600" />
+                            <h3 className="text-sm font-bold text-slate-800">Strict SRE Agent JSON Output (Live SSE)</h3>
+                            <span className="rounded-full border border-emerald-200 bg-emerald-50 px-2.5 py-0.5 text-[10px] font-semibold text-emerald-700">
                               VERIFIED
                             </span>
                           </div>
                           <button
                             type="button"
                             onClick={() => copyJson(currentLiveSre.sre_output)}
-                            className="inline-flex items-center gap-1.5 rounded-lg border border-slate-700 bg-slate-900 px-2.5 py-1 text-[11px] font-medium text-slate-300 hover:bg-slate-800"
+                            className="inline-flex items-center gap-1.5 rounded-lg border border-slate-300 bg-white px-2.5 py-1 text-[11px] font-medium text-slate-700 hover:bg-slate-50"
                           >
                             <Copy className="h-3 w-3" />
                             {copied ? 'Copied!' : 'Copy JSON'}
                           </button>
                         </div>
-                        <pre className="mt-3 overflow-x-auto rounded-xl border border-slate-800 bg-[#060911] p-4 font-mono text-xs leading-relaxed text-blue-200">
+                        <pre className="mt-3 overflow-x-auto rounded-xl border border-slate-200 bg-slate-50 p-4 font-mono text-xs leading-relaxed text-slate-800">
                           {JSON.stringify(currentLiveSre.sre_output, null, 2)}
                         </pre>
-                        <div className="mt-3 rounded-xl border border-slate-800 bg-slate-900/60 px-3.5 py-2.5 text-xs text-slate-300">
-                          <strong className="text-white">Customer-Facing UI Status:</strong>{' '}
+                        <div className="mt-3 rounded-xl border border-slate-200 bg-slate-50 px-3.5 py-2.5 text-xs text-slate-700">
+                          <strong className="text-slate-900">Customer-Facing UI Status:</strong>{' '}
                           {currentLiveSre.sre_output.customer_facing_message}
                         </div>
                       </section>
-                      <section className="rounded-2xl border border-slate-800 bg-[#0d1322] p-5">
-                        <h3 className="text-sm font-semibold text-white">Automated Tool Execution Telemetry</h3>
-                        <pre className="mt-3 overflow-x-auto rounded-xl border border-slate-800 bg-[#060911] p-4 font-mono text-xs text-emerald-300">
+                      <section className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
+                        <h3 className="text-sm font-semibold text-slate-800">Automated Tool Execution Telemetry</h3>
+                        <pre className="mt-3 overflow-x-auto rounded-xl border border-slate-200 bg-slate-50 p-4 font-mono text-xs text-emerald-800">
                           {JSON.stringify(currentLiveSre.execution_details, null, 2)}
                         </pre>
                       </section>
                       {currentLiveSre.api_evidence && (
-                        <section className="rounded-2xl border border-slate-800 bg-[#0d1322] p-5 space-y-4">
+                        <section className="rounded-2xl border border-slate-200 bg-white p-5 space-y-4 shadow-sm">
                           <div>
-                            <h3 className="text-sm font-semibold text-white">Fault API vs. Resolved API Evidence</h3>
-                            <p className="mt-1 text-xs text-blue-300">{currentLiveSre.api_evidence.how_it_differs}</p>
+                            <h3 className="text-sm font-semibold text-slate-800">Fault API vs. Resolved API Evidence</h3>
+                            <p className="mt-1 text-xs text-purple-700">{currentLiveSre.api_evidence.how_it_differs}</p>
                           </div>
                           <div className="grid gap-4 lg:grid-cols-2">
-                            <div className="rounded-xl border border-rose-500/30 bg-rose-950/20 p-3.5">
-                              <p className="text-[10px] font-bold uppercase tracking-wider text-rose-400">Fault API (Before)</p>
-                              <pre className="mt-2 overflow-x-auto font-mono text-[11px] text-rose-200">
+                            <div className="rounded-xl border border-red-200 bg-red-50/70 p-3.5">
+                              <p className="text-[10px] font-bold uppercase tracking-wider text-red-700">Fault API (Before)</p>
+                              <pre className="mt-2 overflow-x-auto font-mono text-[11px] text-red-900">
                                 {JSON.stringify(currentLiveSre.api_evidence.fault_api, null, 2)}
                               </pre>
                             </div>
-                            <div className="rounded-xl border border-emerald-500/30 bg-emerald-950/20 p-3.5">
-                              <p className="text-[10px] font-bold uppercase tracking-wider text-emerald-400">Resolved API (After)</p>
-                              <pre className="mt-2 overflow-x-auto font-mono text-[11px] text-emerald-200">
+                            <div className="rounded-xl border border-emerald-200 bg-emerald-50/70 p-3.5">
+                              <p className="text-[10px] font-bold uppercase tracking-wider text-emerald-700">Resolved API (After)</p>
+                              <pre className="mt-2 overflow-x-auto font-mono text-[11px] text-emerald-900">
                                 {JSON.stringify(currentLiveSre.api_evidence.resolved_api, null, 2)}
                               </pre>
                             </div>
                           </div>
                           <div>
-                            <p className="text-[11px] font-semibold uppercase tracking-wide text-slate-400">How Resolution Was Done</p>
-                            <ol className="mt-1.5 list-inside list-decimal space-y-1 text-xs text-slate-300">
+                            <p className="text-[11px] font-semibold uppercase tracking-wide text-slate-500">How Resolution Was Done</p>
+                            <ol className="mt-1.5 list-inside list-decimal space-y-1 text-xs text-slate-700">
                               {currentLiveSre.api_evidence.how_resolution_was_done.map((step, i) => (
                                 <li key={i}>{step}</li>
                               ))}
@@ -735,35 +735,35 @@ export default function FailureLab() {
                   ) : currentRun ? (
                     <div className="space-y-5">
                       {/* Strict SRE JSON Output Card */}
-                      <section className="rounded-2xl border border-blue-500/40 bg-[#0a1120] p-5 shadow-[0_0_30px_rgba(37,99,235,0.1)]">
+                      <section className="rounded-2xl border border-purple-200 bg-white p-5 shadow-sm">
                         <div className="flex flex-wrap items-center justify-between gap-2">
                           <div className="flex items-center gap-2">
-                            <Terminal className="h-4 w-4 text-blue-400" />
-                            <h3 className="text-sm font-bold text-white">Strict SRE Agent JSON Output</h3>
-                            <span className="rounded-full bg-emerald-500/15 px-2.5 py-0.5 text-[10px] font-semibold text-emerald-300 border border-emerald-500/30">
+                            <Terminal className="h-4 w-4 text-purple-600" />
+                            <h3 className="text-sm font-bold text-slate-800">Strict SRE Agent JSON Output</h3>
+                            <span className="rounded-full border border-emerald-200 bg-emerald-50 px-2.5 py-0.5 text-[10px] font-semibold text-emerald-700">
                               {currentRun.verification.status}
                             </span>
                           </div>
                           <button
                             type="button"
                             onClick={() => copyJson(currentRun.sre_output)}
-                            className="inline-flex items-center gap-1.5 rounded-lg border border-slate-700 bg-slate-900 px-2.5 py-1 text-[11px] font-medium text-slate-300 hover:bg-slate-800"
+                            className="inline-flex items-center gap-1.5 rounded-lg border border-slate-300 bg-white px-2.5 py-1 text-[11px] font-medium text-slate-700 hover:bg-slate-50"
                           >
                             <Copy className="h-3 w-3" />
                             {copied ? 'Copied!' : 'Copy JSON'}
                           </button>
                         </div>
 
-                        <pre className="mt-3 overflow-x-auto rounded-xl border border-slate-800 bg-[#060911] p-4 font-mono text-xs leading-relaxed text-blue-200">
+                        <pre className="mt-3 overflow-x-auto rounded-xl border border-slate-200 bg-slate-50 p-4 font-mono text-xs leading-relaxed text-slate-800">
                           {JSON.stringify(currentRun.sre_output, null, 2)}
                         </pre>
 
-                        <div className="mt-3 flex flex-wrap items-center justify-between gap-2 rounded-xl border border-slate-800 bg-slate-900/60 px-3.5 py-2.5 text-xs">
-                          <span className="text-slate-300">
-                            <strong className="text-white">Customer-Facing UI Status:</strong>{' '}
+                        <div className="mt-3 flex flex-wrap items-center justify-between gap-2 rounded-xl border border-slate-200 bg-slate-50 px-3.5 py-2.5 text-xs">
+                          <span className="text-slate-700">
+                            <strong className="text-slate-900">Customer-Facing UI Status:</strong>{' '}
                             {currentRun.sre_output.customer_facing_message}
                           </span>
-                          <span className="font-mono text-[11px] text-slate-400">
+                          <span className="font-mono text-[11px] text-slate-500">
                             {currentRun.order.order_number} · {currentRun.incident.incident_number}
                           </span>
                         </div>
@@ -771,18 +771,18 @@ export default function FailureLab() {
 
                       {/* Before/After & Evidence Split */}
                       <div className="grid gap-5 xl:grid-cols-2">
-                        <section className="rounded-2xl border border-slate-800 bg-[#0d1322] p-5">
-                          <h3 className="text-sm font-semibold text-white">Diagnostic & Remediation Evidence</h3>
+                        <section className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
+                          <h3 className="text-sm font-semibold text-slate-800">Diagnostic & Remediation Evidence</h3>
                           <div className="mt-3 grid grid-cols-2 gap-3">
-                            <div className="rounded-xl border border-slate-800 bg-[#090e1a] p-3">
+                            <div className="rounded-xl border border-slate-200 bg-slate-50 p-3">
                               <p className="text-[10px] font-bold uppercase text-slate-500">Before Remediation</p>
-                              <p className="mt-1 text-xs text-slate-300">
+                              <p className="mt-1 text-xs text-slate-700">
                                 Stage: {currentRun.before_order_state.current_stage} · Carrier: {currentRun.before_order_state.active_carrier}
                               </p>
                             </div>
-                            <div className="rounded-xl border border-emerald-500/30 bg-emerald-950/20 p-3">
-                              <p className="text-[10px] font-bold uppercase text-emerald-400">After Verification</p>
-                              <p className="mt-1 text-xs text-emerald-200">
+                            <div className="rounded-xl border border-emerald-200 bg-emerald-50 p-3">
+                              <p className="text-[10px] font-bold uppercase text-emerald-700">After Verification</p>
+                              <p className="mt-1 text-xs text-emerald-800">
                                 Stage: {currentRun.after_order_state.current_stage} · Carrier: {currentRun.after_order_state.active_carrier}
                               </p>
                             </div>
@@ -790,28 +790,28 @@ export default function FailureLab() {
 
                           <div className="mt-4 space-y-3">
                             <div>
-                              <p className="text-[11px] font-semibold uppercase tracking-wide text-slate-400">
+                              <p className="text-[11px] font-semibold uppercase tracking-wide text-slate-500">
                                 Diagnostic Telemetry
                               </p>
-                              <dl className="mt-1.5 divide-y divide-slate-800/80 rounded-xl border border-slate-800 bg-[#090e1a] px-3">
+                              <dl className="mt-1.5 divide-y divide-slate-200 rounded-xl border border-slate-200 bg-slate-50 px-3">
                                 {currentRun.diagnostic_evidence.map((ev, i) => (
                                   <div key={i} className="flex items-center justify-between gap-3 py-2 text-xs">
-                                    <dt className="text-slate-400">{ev.label}</dt>
-                                    <dd className="font-mono text-slate-200 text-right">{String(ev.value)}</dd>
+                                    <dt className="text-slate-600">{ev.label}</dt>
+                                    <dd className="font-mono text-slate-800 text-right">{String(ev.value)}</dd>
                                   </div>
                                 ))}
                               </dl>
                             </div>
 
                             <div>
-                              <p className="text-[11px] font-semibold uppercase tracking-wide text-blue-400">
+                              <p className="text-[11px] font-semibold uppercase tracking-wide text-purple-700">
                                 Automated Tool Execution
                               </p>
-                              <dl className="mt-1.5 divide-y divide-slate-800/80 rounded-xl border border-slate-800 bg-[#090e1a] px-3">
+                              <dl className="mt-1.5 divide-y divide-slate-200 rounded-xl border border-slate-200 bg-slate-50 px-3">
                                 {currentRun.recovery_evidence.map((ev, i) => (
                                   <div key={i} className="flex items-center justify-between gap-3 py-2 text-xs">
-                                    <dt className="text-slate-400">{ev.label}</dt>
-                                    <dd className="font-mono text-emerald-300 text-right break-all">{String(ev.value)}</dd>
+                                    <dt className="text-slate-600">{ev.label}</dt>
+                                    <dd className="font-mono text-emerald-700 text-right break-all">{String(ev.value)}</dd>
                                   </div>
                                 ))}
                               </dl>
@@ -819,31 +819,31 @@ export default function FailureLab() {
                           </div>
                         </section>
 
-                        <section className="rounded-2xl border border-slate-800 bg-[#0d1322] p-5">
+                        <section className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
                           <div className="flex items-center justify-between">
-                            <h3 className="text-sm font-semibold text-white">Persisted Event & Audit Timeline</h3>
-                            <span className="text-xs text-slate-400">
+                            <h3 className="text-sm font-semibold text-slate-800">Persisted Event & Audit Timeline</h3>
+                            <span className="text-xs text-slate-500">
                               {currentRun.timeline.length} events · {currentRun.audit.length} audits
                             </span>
                           </div>
                           <div className="mt-3 max-h-[28rem] space-y-2.5 overflow-y-auto pr-1">
                             {currentRun.timeline.map(ev => (
-                              <div key={ev.id} className="rounded-xl border border-slate-800 bg-[#090e1a] p-3">
+                              <div key={ev.id} className="rounded-xl border border-slate-200 bg-slate-50 p-3">
                                 <div className="flex items-center justify-between gap-2">
-                                  <span className="text-xs font-semibold text-slate-200">
+                                  <span className="text-xs font-semibold text-slate-800">
                                     {ev.event_type.replaceAll('_', ' ')}
                                   </span>
                                   <span
                                     className={`rounded-full px-2 py-0.5 text-[10px] font-bold uppercase ${
                                       ev.status === 'success'
-                                        ? 'bg-emerald-500/15 text-emerald-300'
-                                        : 'bg-rose-500/15 text-rose-300'
+                                        ? 'bg-emerald-50 text-emerald-700 border border-emerald-200'
+                                        : 'bg-red-50 text-red-700 border border-red-200'
                                     }`}
                                   >
                                     {ev.status}
                                   </span>
                                 </div>
-                                <p className="mt-1 text-xs text-slate-400">{ev.description}</p>
+                                <p className="mt-1 text-xs text-slate-600">{ev.description}</p>
                                 <p className="mt-1 text-[10px] text-slate-500">
                                   {formatDate(ev.created_at)} · {ev.service}
                                   {ev.http_status ? ` · HTTP ${ev.http_status}` : ''}
@@ -894,20 +894,20 @@ export default function FailureLab() {
                   </div>
 
                   {/* Pre-Flight & Middleware Normalization Tester */}
-                  <section className="rounded-2xl border border-slate-800 bg-[#0d1322] p-5">
+                  <section className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
                     <div className="flex flex-wrap items-center justify-between gap-2">
                       <div>
-                        <h3 className="text-sm font-semibold text-white">
+                        <h3 className="text-sm font-semibold text-slate-800">
                           Pre-Flight Validation & Middleware E.164 Normalization Probe
                         </h3>
-                        <p className="mt-0.5 text-xs text-slate-400">
+                        <p className="mt-0.5 text-xs text-slate-500">
                           Tests strict header injection, E.164 coercion, landline/opt-out lookup, and suppression list blocking before hitting the provider API.
                         </p>
                       </div>
                       <button
                         type="button"
                         onClick={() => void handlePreflightTest()}
-                        className="inline-flex items-center gap-1.5 rounded-lg bg-blue-600 px-3 py-2 text-xs font-semibold text-white hover:bg-blue-500"
+                        className="inline-flex items-center gap-1.5 rounded-lg bg-purple-600 px-3 py-2 text-xs font-semibold text-white hover:bg-purple-700"
                       >
                         <CheckCircle2 className="h-3.5 w-3.5" />
                         Run Pre-Flight Probe
@@ -918,11 +918,11 @@ export default function FailureLab() {
                         value={rawPhone}
                         onChange={e => setRawPhone(e.target.value)}
                         placeholder="Phone number e.g. (415) 555-0199 or +14155550101"
-                        className="min-w-64 flex-1 rounded-lg border border-slate-700 bg-slate-900 px-3 py-2 text-xs text-white"
+                        className="min-w-64 flex-1 rounded-lg border border-slate-300 bg-white px-3 py-2 text-xs text-slate-800 focus:border-purple-500 focus:outline-none focus:ring-2 focus:ring-purple-500"
                       />
                     </div>
                     {preflightResult && (
-                      <pre className="mt-3 overflow-x-auto rounded-xl border border-slate-800 bg-[#060911] p-4 font-mono text-xs text-emerald-300">
+                      <pre className="mt-3 overflow-x-auto rounded-xl border border-slate-200 bg-slate-50 p-4 font-mono text-xs text-emerald-800">
                         {JSON.stringify(preflightResult, null, 2)}
                       </pre>
                     )}
@@ -931,18 +931,18 @@ export default function FailureLab() {
               )}
 
               {activeTab === 'ingest' && (
-                <section className="rounded-2xl border border-slate-800 bg-[#0d1322] p-5 space-y-4">
+                <section className="rounded-2xl border border-slate-200 bg-white p-5 space-y-4 shadow-sm">
                   <div className="flex items-center justify-between">
                     <div>
-                      <h3 className="text-sm font-semibold text-white">Production API Error Log Classifier</h3>
-                      <p className="mt-0.5 text-xs text-slate-400">
+                      <h3 className="text-sm font-semibold text-slate-800">Production API Error Log Classifier</h3>
+                      <p className="mt-0.5 text-xs text-slate-500">
                         Submit any Bandwidth/Telecom HTTP status & provider error code to execute the SRE classification rules live.
                       </p>
                     </div>
                     <button
                       type="button"
                       onClick={() => void handleCustomLogIngest()}
-                      className="inline-flex items-center gap-1.5 rounded-lg bg-blue-600 px-3.5 py-2 text-xs font-semibold text-white hover:bg-blue-500"
+                      className="inline-flex items-center gap-1.5 rounded-lg bg-purple-600 px-3.5 py-2 text-xs font-semibold text-white hover:bg-purple-700"
                     >
                       <Activity className="h-3.5 w-3.5" />
                       Classify & Trigger Tool
@@ -951,11 +951,11 @@ export default function FailureLab() {
 
                   <div className="grid gap-3 sm:grid-cols-2 xl:grid-cols-4 text-xs">
                     <label className="block">
-                      <span className="text-slate-400">HTTP Status</span>
+                      <span className="text-slate-600">HTTP Status</span>
                       <select
                         value={logHttpStatus}
                         onChange={e => setLogHttpStatus(Number(e.target.value))}
-                        className="mt-1 w-full rounded-lg border border-slate-700 bg-slate-900 px-2.5 py-2 text-white"
+                        className="mt-1 w-full rounded-lg border border-slate-300 bg-white px-2.5 py-2 text-slate-800 focus:border-purple-500 focus:outline-none focus:ring-2 focus:ring-purple-500"
                       >
                         {[400, 415, 401, 403, 422, 409, 429, 502, 503, 504].map(code => (
                           <option key={code} value={code}>HTTP {code}</option>
@@ -963,28 +963,28 @@ export default function FailureLab() {
                       </select>
                     </label>
                     <label className="block">
-                      <span className="text-slate-400">Provider Error Code</span>
+                      <span className="text-slate-600">Provider Error Code</span>
                       <input
                         value={logProviderCode}
                         onChange={e => setLogProviderCode(e.target.value)}
                         placeholder="e.g. 4720, 5601, 9901, 429"
-                        className="mt-1 w-full rounded-lg border border-slate-700 bg-slate-900 px-2.5 py-2 text-white"
+                        className="mt-1 w-full rounded-lg border border-slate-300 bg-white px-2.5 py-2 text-slate-800 focus:border-purple-500 focus:outline-none focus:ring-2 focus:ring-purple-500"
                       />
                     </label>
                     <label className="block">
-                      <span className="text-slate-400">Endpoint</span>
+                      <span className="text-slate-600">Endpoint</span>
                       <input
                         value={logEndpoint}
                         onChange={e => setLogEndpoint(e.target.value)}
-                        className="mt-1 w-full rounded-lg border border-slate-700 bg-slate-900 px-2.5 py-2 text-white"
+                        className="mt-1 w-full rounded-lg border border-slate-300 bg-white px-2.5 py-2 text-slate-800 focus:border-purple-500 focus:outline-none focus:ring-2 focus:ring-purple-500"
                       />
                     </label>
                     <label className="block">
-                      <span className="text-slate-400">Retry-After (s)</span>
+                      <span className="text-slate-600">Retry-After (s)</span>
                       <input
                         value={logRetryAfter}
                         onChange={e => setLogRetryAfter(e.target.value)}
-                        className="mt-1 w-full rounded-lg border border-slate-700 bg-slate-900 px-2.5 py-2 text-white"
+                        className="mt-1 w-full rounded-lg border border-slate-300 bg-white px-2.5 py-2 text-slate-800 focus:border-purple-500 focus:outline-none focus:ring-2 focus:ring-purple-500"
                       />
                     </label>
                   </div>
@@ -992,14 +992,14 @@ export default function FailureLab() {
                   {logIngestResult && (
                     <div className="grid gap-4 lg:grid-cols-2">
                       <div>
-                        <p className="mb-1.5 text-[11px] font-semibold uppercase text-blue-400">Strict SRE JSON</p>
-                        <pre className="overflow-x-auto rounded-xl border border-slate-800 bg-[#060911] p-4 font-mono text-xs text-blue-200">
+                        <p className="mb-1.5 text-[11px] font-semibold uppercase text-purple-700">Strict SRE JSON</p>
+                        <pre className="overflow-x-auto rounded-xl border border-slate-200 bg-slate-50 p-4 font-mono text-xs text-slate-800">
                           {JSON.stringify(logIngestResult.sre_output, null, 2)}
                         </pre>
                       </div>
                       <div>
-                        <p className="mb-1.5 text-[11px] font-semibold uppercase text-emerald-400">Triggered Tool Telemetry</p>
-                        <pre className="overflow-x-auto rounded-xl border border-slate-800 bg-[#060911] p-4 font-mono text-xs text-emerald-300">
+                        <p className="mb-1.5 text-[11px] font-semibold uppercase text-emerald-700">Triggered Tool Telemetry</p>
+                        <pre className="overflow-x-auto rounded-xl border border-slate-200 bg-slate-50 p-4 font-mono text-xs text-emerald-800">
                           {JSON.stringify(logIngestResult.execution_details, null, 2)}
                         </pre>
                       </div>
@@ -1017,13 +1017,13 @@ export default function FailureLab() {
 
 function RuntimeCard({ title, value, detail }: { title: string; value: string; detail: string }) {
   return (
-    <div className="rounded-xl border border-slate-800 bg-[#0d1322] p-4">
+    <div className="rounded-xl border border-slate-200 bg-white p-4 shadow-sm">
       <div className="flex items-center justify-between">
-        <p className="text-[11px] font-semibold uppercase tracking-wide text-slate-400">{title}</p>
-        <RefreshCw className="h-3.5 w-3.5 text-slate-600" />
+        <p className="text-[11px] font-semibold uppercase tracking-wide text-slate-500">{title}</p>
+        <RefreshCw className="h-3.5 w-3.5 text-slate-400" />
       </div>
-      <p className="mt-2 text-base font-bold text-white">{value}</p>
-      <p className="mt-1 truncate text-xs text-slate-400" title={detail}>{detail}</p>
+      <p className="mt-2 text-base font-bold text-slate-800">{value}</p>
+      <p className="mt-1 truncate text-xs text-slate-500" title={detail}>{detail}</p>
     </div>
   );
 }
